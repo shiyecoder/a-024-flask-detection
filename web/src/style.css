@@ -1,0 +1,213 @@
+/**
+ * 全局样式
+ * 配色方案：深蓝色 + 青色 专业商业风格
+ * 主色调：#0d2137（深蓝）  强调色：#00bcd4（青色）
+ */
+
+/* ===== CSS 变量定义 ===== */
+:root {
+  /* 主色 - 深蓝系列 */
+  --color-primary: #0d2137;        /* 主色：深蓝 */
+  --color-primary-light: #1a3a5c;  /* 主色亮 */
+  --color-primary-dark: #091727;   /* 主色深 */
+
+  /* 强调色 - 青色系列 */
+  --color-accent: #00bcd4;         /* 强调色：青色 */
+  --color-accent-light: #4dd0e1;   /* 强调色亮 */
+  --color-accent-dark: #0097a7;    /* 强调色深 */
+
+  /* 功能色 */
+  --color-success: #2e7d32;        /* 成功：绿色 */
+  --color-warning: #f9a825;        /* 警告：金黄 */
+  --color-danger: #c62828;         /* 危险：红色 */
+  --color-info: #0288d1;           /* 信息：蓝色 */
+
+  /* 文本色 */
+  --text-primary: #1a2a3a;         /* 主要文本 */
+  --text-secondary: #5a6a7a;       /* 次要文本 */
+  --text-placeholder: #9aa5b4;     /* 占位文本 */
+  --text-white: #ffffff;           /* 白色文本 */
+
+  /* 背景色 */
+  --bg-page: #f0f4f8;              /* 页面背景 */
+  --bg-card: #ffffff;              /* 卡片背景 */
+  --bg-sidebar: #0d2137;           /* 侧边栏背景 */
+  --bg-header: #ffffff;            /* 顶栏背景 */
+
+  /* 边框与阴影 */
+  --border-color: #d8e0e8;         /* 边框颜色 */
+  --border-light: #e8eef4;         /* 浅边框 */
+  --shadow-sm: 0 1px 3px rgba(13, 33, 55, 0.08);   /* 小阴影 */
+  --shadow-md: 0 4px 12px rgba(13, 33, 55, 0.12);  /* 中阴影 */
+  --shadow-lg: 0 8px 24px rgba(13, 33, 55, 0.16);  /* 大阴影 */
+
+  /* 圆角 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* 过渡动画 */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+}
+
+/* ===== 全局重置 ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 应用容器撑满全屏 */
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== 链接样式 ===== */
+a {
+  color: var(--color-accent-dark);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+a:hover {
+  color: var(--color-accent);
+}
+
+/* ===== 滚动条美化 ===== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #b0bec5;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #90a4ae;
+}
+
+/* ===== Element Plus 主题覆盖 ===== */
+
+/* 主按钮使用青色强调 */
+.el-button--primary {
+  --el-button-bg-color: var(--color-accent);
+  --el-button-border-color: var(--color-accent);
+  --el-button-hover-bg-color: var(--color-accent-light);
+  --el-button-hover-border-color: var(--color-accent-light);
+  --el-button-active-bg-color: var(--color-accent-dark);
+  --el-button-active-border-color: var(--color-accent-dark);
+}
+
+/* 菜单激活项使用青色 */
+.el-menu-item.is-active {
+  color: var(--color-accent) !important;
+}
+
+/* 表格表头深蓝背景 */
+.el-table th.el-table__cell {
+  background-color: #e8eef4 !important;
+  color: #1f2d3d !important;
+  font-weight: 600;
+}
+
+.el-table .el-table__header-wrapper th.el-table__cell {
+  background-color: #eef3f8 !important;
+  color: #1f2d3d !important;
+}
+
+.el-button--primary.is-link {
+  color: #1677ff !important;
+  font-weight: 600;
+}
+
+.el-button--danger.is-link {
+  color: #d4380d !important;
+  font-weight: 600;
+}
+
+.el-button--warning.is-link {
+  color: #d48806 !important;
+  font-weight: 600;
+}
+
+.el-button--success.is-link {
+  color: #389e0d !important;
+  font-weight: 600;
+}
+
+/* 分页组件激活页使用青色 */
+.el-pagination.is-background .el-pager li.is-active {
+  background-color: var(--color-accent) !important;
+}
+
+/* ===== 通用工具类 ===== */
+
+/* 页面容器 */
+.page-container {
+  padding: 20px;
+}
+
+/* 卡片容器 */
+.card-box {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+/* 页面标题 */
+.page-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 20px;
+  padding-left: 12px;
+  border-left: 4px solid var(--color-accent);
+}
+
+/* 搜索工具栏 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* 文本省略 */
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Flex 布局快捷类 */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
